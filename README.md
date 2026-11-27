@@ -4,8 +4,8 @@ Trabajo Práctico Integrador · Programación 4 · TUPaD (UTN)
 
 Aplicación web para un negocio de comidas: los clientes se registran, recorren el catálogo, arman un carrito y confirman pedidos; el administrador gestiona categorías, productos, stock, pedidos y usuarios.
 
-- **Repositorio:** https://github.com/TU-USUARIO/food-store
-- **Video de demostración:** https://LINK-DEL-VIDEO
+- **Repositorio:** https://github.com/bks999/food-store
+- **Video de demostración:** https://drive.google.com/file/d/1DVvz6rZUrfjQ5vxHmRMCW2BkyFD-Y8FQ/view?usp=drive_link
 
 **Autora:** Sol Yoon
 
