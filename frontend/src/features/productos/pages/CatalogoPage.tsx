@@ -25,6 +25,8 @@ export function CatalogoPage() {
         categoria_id: categoriaId,
     });
 
+    const hayFiltros = search !== "" || categoriaId !== undefined;
+
     const totalPaginas = productos.data ? Math.ceil(productos.data.total / LIMIT) : 0;
 
     const buscar = (e: FormEvent) => {
@@ -50,7 +52,15 @@ export function CatalogoPage() {
                         type="search"
                         placeholder="Buscar por nombre…"
                         value={textoBusqueda}
-                        onChange={(e) => setTextoBusqueda(e.target.value)}
+                        onChange={(e) => {
+                            const valor = e.target.value;
+                            setTextoBusqueda(valor);
+                            // Al vaciar el campo (o tocar la X del buscador) vuelve el catálogo completo
+                            if (valor === "" && search !== "") {
+                                setSearch("");
+                                setPagina(0);
+                            }
+                        }}
                         className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"
                     />
                     <Button type="submit">Buscar</Button>
@@ -72,7 +82,20 @@ export function CatalogoPage() {
                         </option>
                     ))}
                 </select>
+
+                {hayFiltros && (
+                    <Button variante="ghost" onClick={limpiarFiltros}>
+                        Ver todo
+                    </Button>
+                )}
             </div>
+
+            {search && (
+                <p className="text-sm text-gray-600">
+                    Resultados para <span className="font-semibold">“{search}”</span>
+                    {productos.data && ` · ${productos.data.total} producto(s)`}
+                </p>
+            )}
 
             {productos.isPending ? (
                 <Skeleton cantidad={LIMIT} />
