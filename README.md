@@ -26,9 +26,16 @@ Aplicación web para un negocio de comidas: los clientes se registran, recorren 
 ## Estructura
 
 ```
-ProyectoFoodStore/
+food-store/
 ├── backend/    API REST (FastAPI + SQLModel)
 └── frontend/   Aplicación web (React + TypeScript + Vite)
+```
+
+## Clonar el repositorio
+
+```bash
+git clone https://github.com/bks999/food-store.git
+cd food-store
 ```
 
 ## Backend
