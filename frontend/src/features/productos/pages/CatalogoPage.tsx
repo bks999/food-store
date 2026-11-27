@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent  } from "react";
 import { handleApiError } from "../../../shared/api/handleApiError";
 import { EstadoError } from "../../../shared/components/EstadoError";
 import { EstadoVacio } from "../../../shared/components/EstadoVacio";
@@ -29,7 +29,7 @@ export function CatalogoPage() {
 
     const totalPaginas = productos.data ? Math.ceil(productos.data.total / LIMIT) : 0;
 
-    const buscar = (e: FormEvent) => {
+    const buscar = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSearch(textoBusqueda.trim());
         setPagina(0);
